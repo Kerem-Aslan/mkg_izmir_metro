@@ -23,7 +23,6 @@ function [pred_names, probs_mkg, probs_stat, probs_ub] = calculateSimulatedPredi
     W_profiles = model_data.W_profiles;
     Pref = model_data.Pref;
     P_hour = model_data.P_hour;
-    T_matrix = model_data.T_matrix;
     S_matrix = model_data.S_matrix;
     station_names = model_data.station_names;
     n_stations = model_data.n_stations;
