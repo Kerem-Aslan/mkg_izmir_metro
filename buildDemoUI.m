@@ -65,12 +65,12 @@ rb_shopper.Position  = [15, 4, 220, 22];
 uilabel(ctrl_layout, 'Text', 'Origin Station:', 'FontWeight', 'bold', 'FontSize', 12);
 dd_origin = uidropdown(ctrl_layout, ...
     'Items', station_names, ...
-    'Value', 'EVKA-3', ... % Set EVKA-3 as default
+    'Value', 'FAHRETTİN ALTAY', ... % Set FAHRETTİN ALTAY as default
     'FontSize', 12, ...
     'ValueChangedFcn', @(src, event) update_callback());
 
-% If EVKA-3 is not in list, select first station
-if ~any(strcmp(station_names, 'EVKA-3'))
+% If FAHRETTİN ALTAY is not in list, select first station
+if ~any(strcmp(station_names, 'FAHRETTİN ALTAY'))
     dd_origin.Value = station_names{1};
 end
 
