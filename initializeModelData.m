@@ -138,18 +138,19 @@ function [model_data, x_coords, y_coords, station_types] = initializeModelData()
     end
     S_matrix = S_matrix + 0.2 * rand(24, 24);
 
-    % --- 1.3. NMF (Nonnegative Matrix Factorization) and SVD Solutions ---
-    % T ≈ Vt * Q_latent
-    [Vt, Q_latent] = runSimpleNMF(T_matrix, 3, 50);
-
-    % S ≈ Vs * D * Vs'
-    [U_svd, S_svd, ~] = svd(S_matrix);
-    Vs = U_svd(:, 1:3) * S_svd(1:3, 1:3);
+    % --- 1.3. Joint Optimization Solver (Eq 3) ---
+    % Solves Equation (3) of the paper to learn Vt, Vs, Q_latent and D jointly.
+    kt = 5;
+    ks = 5;
+    lambda = 0.01;
+    max_iter = 100;
+    [Vt, Q_latent, Vs, D] = runJointNMF(T_matrix, S_matrix, kt, ks, lambda, max_iter);
 
     % Pack model data
     model_data.Vt = Vt;
     model_data.Q_latent = Q_latent;
     model_data.Vs = Vs;
+    model_data.D = D;
     model_data.W_profiles = W_profiles;
     model_data.Pref = Pref;
     model_data.P_hour = P_hour;

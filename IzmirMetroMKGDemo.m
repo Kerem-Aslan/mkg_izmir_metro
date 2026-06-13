@@ -3,14 +3,14 @@ function fig = IzmirMetroMKGDemo()
 % Live Presentation Demo (Controller).
 %
 % This application is the controller entry point that connects the model 
-% (initializeModelData.m), the view (buildDemoUI.m), the NMF solver 
-% (runSimpleNMF.m), arrow drawing (drawTripArrow.m), and spatiotemporal 
+% (initializeModelData.m), the view (buildDemoUI.m), the joint NMF solver 
+% (runJointNMF.m), arrow drawing (drawTripArrow.m), and spatiotemporal 
 % predictions logic (calculateSimulatedPredictions.m).
 %
 % To run, type in the MATLAB command line:
 % >> IzmirMetroMKGDemo
 
-    % --- 1. Initialize Model Data (Load CSV, Weights, Profiles, NMF & SVD) ---
+    % --- 1. Initialize Model Data (Load CSV, Weights, Profiles, Joint NMF) ---
     [model_data, x_coords, y_coords, station_types] = initializeModelData();
     
     station_names = model_data.station_names;
@@ -181,7 +181,7 @@ function fig = IzmirMetroMKGDemo()
         b = barh(ui_handles.chart_ax, y_pos_bars, bar_data, 'grouped');
 
         b(1).FaceColor = [0.15, 0.55, 0.82];  % Blue: Stat_Group
-        b(2).FaceColor = [0.85, 0.15, 0.15];  % Red: MKG_NN (Proposed)
+        b(2).FaceColor = [0.85, 0.15, 0.15];  % Red: MKG_Rule (Rule-Based)
         b(3).FaceColor = [0.15, 0.75, 0.15];  % Green: Upper Bound (Truth)
 
         ui_handles.chart_ax.YTick = y_pos_bars;
@@ -190,7 +190,7 @@ function fig = IzmirMetroMKGDemo()
         ui_handles.chart_ax.XLim = [0, 1];
         xlabel(ui_handles.chart_ax, 'Prediction Probability');
         title(ui_handles.chart_ax, 'Top 5 Destination Predictions');
-        legend(ui_handles.chart_ax, {'Stat\_Group (Static)', 'MKG\_NN (Proposed)', 'Upper Bound (Truth)'}, ...
+        legend(ui_handles.chart_ax, {'Stat\_Group (Static)', 'MKG\_Rule (Rule-Based)', 'Upper Bound (Truth)'}, ...
             'Location', 'southeast', 'FontSize', 10);
         grid(ui_handles.chart_ax, 'on');
 
